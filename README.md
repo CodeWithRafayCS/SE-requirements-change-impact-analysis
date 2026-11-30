@@ -1,4 +1,4 @@
-# Large-Scale Requirements Change Impact Analysis Using GPU-Accelerated Dense Semantic Retrieval
+# Local GPU-Accelerated Semantic Retrieval for Requirements Change Impact Analysis
 
 **Authors:** Abdul Rafay Akhtar and Madeeha
 
@@ -68,7 +68,9 @@ This repository contains the runnable codebase, empirical evaluation results, an
 ## Repository Directory Structure
 
 ```text
-├── research paper.docx                  # Full publication-ready manuscript (1.05 MB)
+├── research_paper.docx                  # Full JSERD-revised manuscript (Zotero-synced)
+├── JSERD_Plagiarism_AI_Audit/           # Revised JSERD manuscript & audit reports
+├── JSERD_Submission_Output/             # JSERD submission package & cover letter
 │
 ├── seoss_gpu_pipeline/                 # High-throughput GPU retrieval pipeline
 │   ├── SEOSS_Full_3GB_GPU_Pipeline.ipynb # Ready-to-run Google Colab Notebook

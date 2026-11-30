@@ -14,5 +14,8 @@ __pycache__/
 *.pyo
 *.pyd
 
-# Temporary files and logs
+# Temporary files, Word locks, backups, and logs
 *.log
+~$*
+*_backup_*.docx
+Original_Paper_Backup.docx
