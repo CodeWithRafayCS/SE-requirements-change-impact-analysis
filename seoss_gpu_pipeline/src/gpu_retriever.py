@@ -30,6 +30,7 @@ class GPURetriever:
 
         self.chunk_size = chunk_size
         self.top_k = top_k
+        self.last_peak_vram_mb: Optional[float] = None
 
     def retrieve_top_k(
         self,
@@ -80,6 +81,9 @@ class GPURetriever:
 
         candidate_id_to_idx = {cid: idx for idx, cid in enumerate(candidate_ids)}
 
+        if self.device == "cuda":
+            torch.cuda.reset_peak_memory_stats()
+
         results = []
         iterator = range(0, num_queries, self.chunk_size)
         if show_progress:
@@ -124,10 +128,13 @@ class GPURetriever:
             # Free chunk memory
             del q_chunk, sim_matrix, top_scores, top_indices
 
-        # Clean GPU memory
+        # Clean GPU memory and capture true CUDA peak allocated VRAM
         del cands_dev, cands_t
         if self.device == "cuda":
+            self.last_peak_vram_mb = round(torch.cuda.max_memory_allocated() / (1024**2), 2)
             torch.cuda.empty_cache()
+        else:
+            self.last_peak_vram_mb = None
 
         return results
 

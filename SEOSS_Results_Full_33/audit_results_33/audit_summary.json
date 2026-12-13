@@ -1,0 +1,116 @@
+{
+  "bm25_summary": [
+    {
+      "metric": "Recall@1",
+      "macro33": 0.1757,
+      "ci95_33": "[0.1440, 0.2126]",
+      "macro_n20": 0.1718,
+      "ci95_n20": "[0.1506, 0.1991]",
+      "micro_w": 0.1586,
+      "ci95_micro": "[0.1424, 0.1846]"
+    },
+    {
+      "metric": "Recall@5",
+      "macro33": 0.3164,
+      "ci95_33": "[0.2812, 0.3569]",
+      "macro_n20": 0.2963,
+      "ci95_n20": "[0.2706, 0.3270]",
+      "micro_w": 0.2783,
+      "ci95_micro": "[0.2598, 0.3063]"
+    },
+    {
+      "metric": "Recall@10",
+      "macro33": 0.3678,
+      "ci95_33": "[0.3359, 0.4040]",
+      "macro_n20": 0.348,
+      "ci95_n20": "[0.3210, 0.3792]",
+      "micro_w": 0.3295,
+      "ci95_micro": "[0.3103, 0.3565]"
+    },
+    {
+      "metric": "Recall@20",
+      "macro33": 0.4338,
+      "ci95_33": "[0.3948, 0.4790]",
+      "macro_n20": 0.4051,
+      "ci95_n20": "[0.3789, 0.4349]",
+      "micro_w": 0.3798,
+      "ci95_micro": "[0.3607, 0.4077]"
+    },
+    {
+      "metric": "Precision@1",
+      "macro33": 0.2071,
+      "ci95_33": "[0.1726, 0.2473]",
+      "macro_n20": 0.2042,
+      "ci95_n20": "[0.1834, 0.2312]",
+      "micro_w": 0.1943,
+      "ci95_micro": "[0.1758, 0.2183]"
+    },
+    {
+      "metric": "MRR",
+      "macro33": 0.2742,
+      "ci95_33": "[0.2418, 0.3142]",
+      "macro_n20": 0.267,
+      "ci95_n20": "[0.2451, 0.2941]",
+      "micro_w": 0.2573,
+      "ci95_micro": "[0.2381, 0.2817]"
+    },
+    {
+      "metric": "MAP",
+      "macro33": 0.2452,
+      "ci95_33": "[0.2126, 0.2853]",
+      "macro_n20": 0.2351,
+      "ci95_n20": "[0.2117, 0.2638]",
+      "micro_w": 0.2205,
+      "ci95_micro": "[0.2029, 0.2469]"
+    }
+  ],
+  "stage_time_sums_sec": {
+    "load_sec": 64.15,
+    "cold_encode_sec": 207.16,
+    "retrieve_sec": 1.04
+  },
+  "global_peak_vram_mb": 946.4,
+  "max_retrieve_vram_mb": 231.67,
+  "triage_macro_all33": {
+    "Base_R@5": 0.341,
+    "Triage_R@5": 0.2941,
+    "Base_MRR": 0.3048,
+    "Triage_MRR": 0.2403
+  },
+  "triage_high_risk_macro": {
+    "hr_projects": 30,
+    "Base_HR_R@5": 0.2331,
+    "Triage_HR_R@5": 0.3569
+  },
+  "issue_link_type_counts": {
+    "Part-of": 25787,
+    "Reference": 23315,
+    "Duplicate": 9981,
+    "Related": 8251,
+    "Dependency": 4664,
+    "dependent": 4294,
+    "Blocker": 4187,
+    "Cloners": 3538,
+    "Incorporates": 2848,
+    "Regression": 1869,
+    "Required": 1494,
+    "Superset": 1135,
+    "Container": 1045,
+    "Relates": 959,
+    "Supercedes": 825,
+    "Causality": 446,
+    "Cloners (old)": 436,
+    "Sequence": 354,
+    "Follow Up": 330,
+    "Fix": 329,
+    "Cause": 292,
+    "Prerequisite": 171,
+    "Blocked": 71,
+    "Child-Issue": 46,
+    "Dependent": 35,
+    "Documentation": 22,
+    "Problem/Incident": 18,
+    "Parent Feature": 6,
+    "Blocks": 2
+  }
+}

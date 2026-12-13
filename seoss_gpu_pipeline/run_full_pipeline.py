@@ -276,7 +276,9 @@ def main():
 
         try:
             # 1. Load project data
+            t0 = time.time()
             dataset: Optional[ProjectDataset] = loader.load_project(project_name)
+            load_sec = round(time.time() - t0, 3)
             
             if dataset is None:
                 err_msg = "Database extraction returned None (empty issue table or zero valid issues)"
@@ -317,11 +319,13 @@ def main():
 
             # 2. Encode on GPU
             print("  - Encoding candidates on GPU...")
+            t_enc = time.time()
             cand_embeddings = embedder.encode_texts(
                 candidate_texts,
                 cache_key=f"{project_name}_candidates_{len(candidate_ids)}",
                 show_progress=True
             )
+            encode_sec = round(time.time() - t_enc, 3)
 
             # Map query embeddings from candidate embeddings
             id_to_cand_idx = {cid: i for i, cid in enumerate(candidate_ids)}
@@ -330,6 +334,7 @@ def main():
 
             # 3. GPU Top-K Retrieval
             print(f"  - Running GPU Top-{args.top_k} Retrieval (Chunked MatMul)...")
+            t_ret = time.time()
             retrieval_res = retriever.retrieve_top_k(
                 query_embeddings=query_embeddings,
                 candidate_embeddings=cand_embeddings,
@@ -339,6 +344,8 @@ def main():
                 top_k=args.top_k,
                 show_progress=False
             )
+            retrieve_sec = round(time.time() - t_ret, 3)
+            peak_vram_mb = retriever.last_peak_vram_mb
 
             candidate_df = retriever.flatten_to_dataframe(retrieval_res, gt_map)
 
@@ -377,6 +384,10 @@ def main():
                 "evaluated_queries": ranking_m.get("Evaluated_Queries", len(query_ids)),
                 "candidate_pool_size": len(candidate_ids),
                 "elapsed_sec": p_elapsed,
+                "load_sec": load_sec,
+                "encode_sec": encode_sec,
+                "retrieve_sec": retrieve_sec,
+                "peak_vram_mb": peak_vram_mb,
                 "classification_threshold": args.threshold,
                 "Recall@1": ranking_m.get("Recall@1", 0.0),
                 "Recall@3": ranking_m.get("Recall@3", 0.0),
